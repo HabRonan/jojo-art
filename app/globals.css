@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* Design tokens. Change a value here and the whole site follows.
+   The page itself stays white; colour comes from the paintings, so each work
+   gets a soft wash of its own colour behind it (see lib/format.ts, mat()). */
+@theme {
+  --color-paper: #fbfbf9;
+  --color-ink: #191817;
+  --color-graphite: #6b6862;
+  --color-hairline: #e7e4dd;
+  --color-wall: #f1efea;
+  --color-leaf: #a98a4b; /* metallic-leaf gold: used only as a small signal for availability */
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --container-page: 1480px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-paper); color: var(--color-ink);
+    font-family: var(--font-sans); font-size: 1rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  ::selection { background: color-mix(in oklab, var(--color-leaf) 30%, transparent); }
+  /* Newsreader has an optical-size axis: large type gets finer, higher-contrast letterforms. */
+  .font-serif { font-optical-sizing: auto; font-variation-settings: 'opsz' 72; }
+}
+
+@layer components {
+  .dot::before {
+    content: ''; display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 9999px;
+    margin-right: 0.55rem; vertical-align: 0.06em; background: var(--color-graphite);
+  }
+  .dot[data-status='available']::before { background: var(--color-leaf); }
+  .dot[data-status='sold']::before { background: var(--color-ink); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
