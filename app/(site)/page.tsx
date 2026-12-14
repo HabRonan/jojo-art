@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Hang from '@/components/site/Hang';
-import Hero from '@/components/site/Hero';
+import MemoryRing from '@/components/site/MemoryRing';
 import Photo from '@/components/site/Photo';
 import { getExhibitions, getSite, getWorks } from '@/lib/content';
 import { formatRange, today } from '@/lib/format';
@@ -11,7 +11,7 @@ export default async function Home() {
 
   const featured = works.filter((w) => w.featured);
   const picks = (featured.length ? featured : works).slice(0, 6);
-  const slides = picks.slice(0, 5).map((w) => ({ slug: w.slug, title: w.title, year: w.year, img: w.images[0], alt: w.alt || w.title }));
+  const ring = (featured.length ? featured : works).filter((w) => w.images[0]).map((w) => ({ slug: w.slug, title: w.title, img: w.images[0] }));
 
   const t = today();
   const upcoming = exhibitions.filter((e) => (e.endDate ?? e.startDate) >= t).sort((a, b) => a.startDate.localeCompare(b.startDate));
@@ -20,8 +20,8 @@ export default async function Home() {
 
   return (
     <>
-      {slides.length > 0 ? (
-        <Hero tagline={site.tagline || site.artistName} slides={slides} />
+      {ring.length > 0 ? (
+        <MemoryRing tagline={site.tagline || site.artistName} works={ring} />
       ) : (
         <section className={`${shell} py-24`}>
           <h1 className="font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-[1.05]">{site.tagline || site.artistName}</h1>

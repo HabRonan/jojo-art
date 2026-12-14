@@ -38,6 +38,35 @@
   .tnum { font-variant-numeric: tabular-nums; }
 }
 
+
+@layer components {
+  /* Memory ring: paintings gather into an orbit around the tagline. */
+  .ring-stage { position: relative; overflow: hidden; display: grid; padding-bottom: 3rem; }
+  .ring-scene {
+    --r: 37vw; --w: 9vw;
+    position: relative; height: 68vw; perspective: 1400px; perspective-origin: 50% 36%;
+  }
+  .ring-tilt { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-26deg); }
+  .ring-spin { transform-style: preserve-3d; animation: ring-turn 140s linear infinite 2.6s; }
+  .ring-scene:hover .ring-spin, .ring-scene:hover .ring-card { animation-play-state: paused; }
+  .ring-card {
+    position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.625); width: var(--w); height: calc(var(--w) * 1.25);
+    transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(var(--r));
+    animation: ring-in 1.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 55ms + 150ms);
+  }
+  .ring-face { position: absolute; inset: 0; display: block; padding: 0; backface-visibility: hidden; box-shadow: 0 1px 0 rgb(25 24 23 / 0.06); }
+  .ring-back { transform: rotateY(180deg); }
+  .ring-copy { position: relative; z-index: 1; text-align: center; margin: 0 auto; max-width: min(34rem, 100%); padding: 0 1.25rem; text-wrap: balance; animation: ring-copy 1.4s ease-out 1.5s both; }
+  @media (min-width: 768px) {
+    .ring-stage { min-height: calc(100svh - 6.25rem); place-items: center; padding-bottom: 0; }
+    .ring-scene { --r: clamp(280px, 34vw, 560px); --w: clamp(64px, 7.2vw, 116px); position: absolute; inset: 0; height: auto; perspective: 1500px; perspective-origin: 50% 40%; }
+    .ring-tilt { transform: rotateX(-28deg); }
+  }
+  @keyframes ring-turn { to { transform: rotateY(-360deg); } }
+  @keyframes ring-in { from { opacity: 0; transform: rotateY(var(--a)) translateZ(0) scale(0.2); } 60% { opacity: 1; } to { opacity: 1; transform: rotateY(var(--a)) translateZ(var(--r)); } }
+  @keyframes ring-copy { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
