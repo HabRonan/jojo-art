@@ -41,9 +41,15 @@ export default function MemoryRing({ tagline, works }: { tagline: string; works:
                 >
                   <Image src={w.img.url} alt="" fill sizes="140px" className="object-contain" placeholder={w.img.blur ? 'blur' : 'empty'} blurDataURL={w.img.blur || undefined} />
                 </Link>
-                <span className="ring-face ring-back" style={{ background: mat(w.img.color) }}>
+                <Link
+                  href={`/work/${w.slug}`}
+                  tabIndex={-1}
+                  aria-hidden
+                  className="ring-face ring-back"
+                  style={{ background: mat(w.img.color) }}
+                >
                   <Image src={w.img.url} alt="" fill sizes="140px" className="object-contain" />
-                </span>
+                </Link>
               </div>
             ))}
           </div>
@@ -51,7 +57,7 @@ export default function MemoryRing({ tagline, works }: { tagline: string; works:
       </div>
 
       <div className="ring-copy">
-        <h1 className="font-serif text-[clamp(1.7rem,3.1vw,2.9rem)] font-light leading-[1.06] tracking-[-0.015em]">{tagline}</h1>
+        <h1 className="font-serif text-[clamp(1.6rem,min(3.1vw,5.2svh),2.9rem)] font-light leading-[1.06] tracking-[-0.015em]">{tagline}</h1>
         <a href="#selected" className="mt-7 inline-block border-b border-hairline pb-px text-graphite transition-colors hover:border-ink hover:text-ink">
           Enter the work
         </a>

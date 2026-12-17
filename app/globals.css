@@ -59,8 +59,8 @@
   .ring-copy { position: relative; z-index: 1; text-align: center; margin: 0 auto; max-width: min(34rem, 100%); padding: 0 1.25rem; text-wrap: balance; animation: ring-copy 1.4s ease-out 1.5s both; }
   @media (min-width: 768px) {
     .ring-stage { min-height: calc(100svh - 6.25rem); place-items: center; padding-bottom: 0; }
-    .ring-scene { --r: clamp(280px, 34vw, 560px); --w: clamp(64px, 7.2vw, 116px); position: absolute; inset: 0; height: auto; perspective: 1500px; perspective-origin: 50% 40%; }
-    .ring-tilt { transform: rotateX(-28deg); }
+    .ring-scene { --r: clamp(260px, min(36vw, 49svh), 600px); --w: clamp(60px, min(6.6vw, 10svh), 110px); position: absolute; inset: 0; height: auto; perspective: 1500px; perspective-origin: 50% 40%; }
+    .ring-tilt { transform: translateY(-2%) rotateX(-26deg); }
   }
   @keyframes ring-turn { to { transform: rotateY(-360deg); } }
   @keyframes ring-in { from { opacity: 0; transform: rotateY(var(--a)) translateZ(0) scale(0.2); } 60% { opacity: 1; } to { opacity: 1; transform: rotateY(var(--a)) translateZ(var(--r)); } }
